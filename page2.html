@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Message for You</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* quick CSS fix if you don't want to edit style.css */
+    html,body { height:100%; margin:0; padding:0; }
+    body { font-family: Poppins, sans-serif; overflow:hidden; }
+
+    /* full-screen canvas behind everything */
+    #confetti { 
+      position: fixed;
+      left:0; top:0; right:0; bottom:0;
+      width:100%; height:100%;
+      z-index: 1; pointer-events: none;
+    }
+
+    /* center container */
+    .page-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      z-index: 2;
+    }
+
+    .message-box {
+      width: 80%;
+      max-width: 900px;
+      background: transparent;
+      text-align: center;
+      color: #fff;
+      font-size: 20px;
+      line-height:1.6;
+      padding: 20px;
+      pointer-events: auto;
+    }
+
+    #typedText {
+      display:block;
+      font-size: 1.1rem;
+      text-align: left; /* change to center if you want centered text */
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    #nextBtn {
+      margin-top: 18px;
+      display:none; /* will be shown by JS after all messages */
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <div class="page-wrap">
+    <div class="message-box">
+      <p id="typedText"></p>
+      <button id="nextBtn" onclick="window.location.href='page3.html'">♡ Continue ♡</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script> <!-- animation functions -->
+  <script>
+    // typing messages
+    const messages = [
+      "Hey Panuu 💖",
+      "Panuu aaj tuzha khup special day aahe. Aani majha sudha special day aahe aaj💖",
+      "Tuzha birthday majhya sathi itka special aahe jitka mala majha sudha nahi💖",
+      "Tula Tujha birthday cha kup kup subatcha panuu have a special day💖 ♡",
+      "I just wanted to make your day a little more special ",
+      "So i make thise for you your dear friend raj and someone who really loves you from bottom of my heart"
+    ];
+
+    let index = 0, textPos = 0;
+    const speed = 50;
+    function typeWriter() {
+      const t = document.getElementById('typedText');
+      if (!t) return;
+      if (textPos < messages[index].length) {
+        t.innerHTML += messages[index].charAt(textPos);
+        textPos++;
+        setTimeout(typeWriter, speed);
+      } else {
+        textPos = 0;
+        index++;
+        if (index < messages.length) {
+          setTimeout(() => {
+            t.innerHTML += "<br><br>";
+            typeWriter();
+          }, 800);
+        } else {
+          document.getElementById('nextBtn').style.display = 'inline-block';
+        }
+      }
+    }
+
+    // start typing after page load
+    window.addEventListener('load', () => {
+      typeWriter();
+      // startConfetti() and startHearts() should be defined in script.js
+      if (typeof startConfetti === 'function') startConfetti('confetti');
+      if (typeof startHearts === 'function') startHearts('confetti'); // or whatever your function expects
+    });
+  </script>
+</body>
+</html>

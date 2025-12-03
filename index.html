@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Open Surprise</title>
+  <!-- link to your stylesheet (must be in the same folder) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="opening-page">
+  <div class="container">
+    <h1 class="title">Hey Panuu.. 💖</h1>
+    <p class="subtitle">Click below to open your surprise</p>
+
+    <!-- button that starts the audio and goes to page2 -->
+    <button id="openBtn" class="open-btn">Open Surprise 🎁</button>
+  </div>
+
+  <!-- background music file (must be named exactly music.mp3 and be in the same folder) -->
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <script>
+  // When user clicks the button try to play audio then navigate to page2.html
+  (function () {
+    const btn = document.getElementById('openBtn');
+    const audio = document.getElementById('bgMusic');
+
+    btn.addEventListener('click', function () {
+      // Try to play the audio (some browsers require a user gesture; this is a click so it's allowed)
+      audio.play()
+        .then(() => {
+          // audio started — wait a tiny bit so audio actually begins then navigate
+          setTimeout(() => { window.location.href = 'page2.html'; }, 150);
+        })
+        .catch((err) => {
+          // If play failed (blocked or file missing), still go to page2 so the experience continues
+          console.warn('Audio play failed:', err);
+          window.location.href = 'page2.html';
+        });
+    });
+  })();
+  </script>
+</body>
+</html>

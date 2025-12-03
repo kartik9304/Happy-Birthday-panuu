@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Smile 💖</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* --- Fade-in Animation for Photos --- */
+    .photo {
+      width: 250px;               /* adjust photo size if needed */
+      margin: 10px;
+      border-radius: 10px;        /* makes edges soft */
+      opacity: 0;                 /* start invisible */
+      transform: scale(0.95);     /* slightly zoomed out */
+      animation: fadeIn 2s ease forwards; /* play fade-in animation */
+    }
+
+    /* Each photo fades in one after another */
+    .photo:nth-child(1) { animation-delay: 0.3s; }
+    .photo:nth-child(2) { animation-delay: 0.8s; }
+    .photo:nth-child(3) { animation-delay: 1.3s; }
+    .photo:nth-child(4) { animation-delay: 1.8s; }
+
+    /* Fade-in effect itself */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Optional: fade-in button smoothly after photos */
+    button {
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards;
+      animation-delay: 3s; /* appears after photos */
+      margin-top: 20px;
+      padding: 10px 20px;
+      border-radius: 10px;
+      border: none;
+      background-color: #ff6699;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="photo-page">
+    <img src="her photo.jpg" alt="Her Photo" class="photo">
+    <img src="her photo2.jpg" alt="Her Photo" class="photo">
+    <img src="her photo3.jpg" alt="Her Photo" class="photo">
+    <img src="her photo4.jpg" alt="Her Photo" class="photo">
+
+    <button onclick="window.location.href='page4.html'">💖 Continue 💖</button>
+  </div>
+</body>
+</html>
